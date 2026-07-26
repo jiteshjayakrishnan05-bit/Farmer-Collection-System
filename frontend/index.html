@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Farmer Collection System</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="images/icons/favicon.png">
+</head>
+
+<body>
+
+    <header>
+
+    <h1>Farmer Collection System</h1>
+
+    <button id="themeToggle">
+         Dark Mode
+    </button>
+
+</header>
+
+<main class="container">
+
+    <!-- Dashboard Cards -->
+    <section class="cards">
+
+        <div class="card">
+            <h3>Total Farmers</h3>
+            <p id="totalFarmers">10</p>
+        </div>
+
+        <div class="card">
+            <h3>Total Collection</h3>
+            <p id="totalCollection">₹0</p>
+        </div>
+
+        <div class="card">
+            <h3>Pending Payments</h3>
+            <p id="pendingPayments">0</p>
+        </div>
+
+    </section>
+
+    <!-- Add Collection Form -->
+    <section class="form-section">
+
+        <h2>Add Collection</h2>
+
+        <form id="collectionForm">
+
+            <input
+                type="text"
+                id="member_id"
+                placeholder="Member ID"
+                required
+            >
+
+            <input
+                type="text"
+                id="produce"
+                placeholder="Produce"
+                required
+            >
+
+            <input
+                type="number"
+                id="quantity_kg"
+                placeholder="Quantity (kg)"
+                required
+            >
+
+            <input
+                type="number"
+                id="rate"
+                placeholder="Rate"
+                required
+            >
+
+            <input
+                type="date"
+                id="date"
+                required
+            >
+
+            <select id="payment_status">
+
+                <option value="Paid">
+                    Paid
+                </option>
+
+                <option value="Pending">
+                    Pending
+                </option>
+
+            </select>
+
+            <button type="submit">
+                Add Collection
+            </button>
+
+        </form>
+
+    </section>
+
+    <!-- Collection Table -->
+
+    <section class="table-section">
+
+        <h2>Collection Records</h2>
+
+        <div id="loader" class="loader">
+    <div class="spinner"></div>
+    <p>Loading collections...</p>
+</div>
+        
+        <div class="table-controls">
+
+    <input
+        type="text"
+        id="searchInput"
+        placeholder="Search by member or produce..."
+    >
+
+    <select id="statusFilter">
+
+        <option value="All">All Status</option>
+
+        <option value="Paid">Paid</option>
+
+        <option value="Pending">Pending</option>
+
+    </select>
+
+</div>
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>ID</th>
+
+                    <th>Member</th>
+
+                    <th>Produce</th>
+
+                    <th>Quantity</th>
+
+                    <th>Rate</th>
+
+                    <th>Amount</th>
+
+                    <th>Status</th>
+
+                    <th>Actions</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody id="tableBody">
+
+                <!-- JavaScript will insert rows here -->
+
+            </tbody>
+
+        </table>
+
+        <div class="pagination">
+
+    <button id="prevBtn">
+        ◀ Previous
+    </button>
+
+    <span id="pageInfo"></span>
+
+    <button id="nextBtn">
+        Next ▶
+    </button>
+
+</div>
+
+    </section>
+
+</main>
+
+<div id="toast"></div>
+
+<script src="js/app.js"></script>
+
+
+</body>
+<footer>
+    <p>© 2026 Farmer Collection System</p>
+</footer>
+
+</html>
